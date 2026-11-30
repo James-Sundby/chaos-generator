@@ -1,7 +1,7 @@
-import GenerateNewButton from "@/app/components/generateNewButton";
 import CustomizerButton from "@/app/components/customizerButton";
-import ShareButton from "@/app/components/shareButton";
+import GenerateNewButton from "@/app/components/generateNewButton";
 import RecentSchemeRecorder from "@/app/components/recentSchemeRecorder";
+import ShareButton from "@/app/components/shareButton";
 
 export default function GeneratorActions({
     createAction,
@@ -26,8 +26,8 @@ export default function GeneratorActions({
                 basePath={basePath}
             />
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-                <div className="sm:col-span-2">
+            <div className="hidden sm:grid grid-cols-2 gap-4">
+                <div className="col-span-2">
                     <GenerateNewButton
                         action={createAction}
                         noun={noun}
@@ -51,6 +51,27 @@ export default function GeneratorActions({
                         title={displayName}
                     />
                 </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:hidden">
+                <GenerateNewButton
+                    action={createAction}
+                    noun={noun}
+                    label="Generate"
+                />
+
+                <CustomizerButton
+                    painterPath={painterPath}
+                    noun={noun}
+                    label="Customize"
+                />
+
+                <ShareButton
+                    basePath={basePath}
+                    noun={noun}
+                    slug={band?.slug}
+                    title={displayName}
+                />
             </div>
         </>
     );
