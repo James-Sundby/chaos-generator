@@ -58,7 +58,25 @@ export default function GeneratorViewShell({
             defaultModelKey={defaultModelKey}
         >
             <section className="mx-auto my-auto flex w-full max-w-7xl flex-col items-center justify-center gap-6 md:flex-row md:items-stretch lg:gap-16">
-                <TradingCardPane band={band} displayName={displayName} />
+
+                <div>
+                    <div className="mb-4">
+                        <GeneratorActions
+                            createAction={generator.createAction}
+                            noun={generator.noun}
+                            variant={generator.variant}
+                            painterPath={generator.painterPath}
+                            basePath={generator.basePath}
+                            copy={copy}
+                            group={generator.group}
+                            generatorKey={generatorKey}
+                            band={band}
+                            displayName={displayName}
+                        />
+                    </div>
+
+                    <TradingCardPane band={band} displayName={displayName} />
+                </div>
 
                 <div className="flex w-full max-w-105 flex-col gap-4 md:flex-1">
                     <div className="hidden md:block">
@@ -133,18 +151,6 @@ export default function GeneratorViewShell({
                         </div>
                     </div>
 
-                    <GeneratorActions
-                        createAction={generator.createAction}
-                        noun={generator.noun}
-                        variant={generator.variant}
-                        painterPath={generator.painterPath}
-                        basePath={generator.basePath}
-                        copy={copy}
-                        group={generator.group}
-                        generatorKey={generatorKey}
-                        band={band}
-                        displayName={displayName}
-                    />
                 </div>
             </section>
         </GeneratorModelProvider>
