@@ -61,7 +61,7 @@ export default function GeneratorViewShell({
                 <TradingCardPane band={band} displayName={displayName} />
 
                 <div className="flex w-full max-w-105 flex-col gap-4 md:flex-1">
-                    <div className="hidden md:block">
+                    <div>
                         <h1 className="hidden text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl md:block">
                             {displayName}
                         </h1>
@@ -83,7 +83,7 @@ export default function GeneratorViewShell({
                         </div>
                     )}
 
-                    <div className="hidden border-b border-base-300 pb-4 md:block">
+                    <div className="border-b border-base-300 pb-4">
                         <div className="flex flex-wrap gap-x-8 gap-y-4">
                             <div>
                                 <span className="mb-1 block text-[10px] uppercase tracking-[0.2em] text-base-content/75">
