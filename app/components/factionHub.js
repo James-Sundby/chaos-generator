@@ -1,8 +1,10 @@
-import Link from "next/link";
 import GenerateNewButton from "@/app/components/generateNewButton";
+import { hereticAstartesSchemes } from "@/lib/data/legendarySchemes";
+import Link from "next/link";
 import CogitatorBox from "./cogitatorBox";
-import MetaBar from "./metaBar";
 import GhostModelLoader from "./ghostModelLoader";
+import LegendarySchemeArchive from "./legendarySchemeArchive";
+import MetaBar from "./metaBar";
 
 export default function FactionHub({
     eyebrow,
@@ -103,6 +105,10 @@ export default function FactionHub({
                 </section>
             </section>
 
+            <section className="mb-12">
+                <LegendarySchemeArchive schemes={hereticAstartesSchemes} />
+            </section>
+            
             {cogitator ? (
                 <section className="relative mt-auto">
                     <CogitatorBox lines={cogitator.lines} />
