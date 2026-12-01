@@ -1,7 +1,5 @@
-import "server-only";
-
-import { randomElement } from "@/utils/randomElement";
 import { normalizeName } from "@/utils/normalizeNames";
+import { randomElement } from "@/utils/randomElement";
 
 export function createNameGenerator({
     formulae,

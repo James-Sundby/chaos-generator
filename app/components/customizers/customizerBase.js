@@ -1,11 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import ColorListbox from "@/app/components/colourSelect";
 import TradingCardBase from "@/app/components/tradingCardBase";
 import { colourList } from "@/lib/data/colours";
+import { generateName as generateChaosName } from "@/lib/factions/chaos/names";
+import { generateName as generateChapterName } from "@/lib/factions/chapter/names";
+import { generateName as generateEldarName } from "@/lib/factions/eldar/names";
+import { generateName as generateSistersName } from "@/lib/factions/sisters/names";
 import { generateSlug } from "@/utils/parseSlugs";
-import ColorListbox from "@/app/components/colourSelect";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 function ControlRow({ id, label, children, hint }) {
     const labelId = `${id}-label`;
@@ -147,6 +151,26 @@ export default function CustomizerBase({
         updateBand({ pattern: next });
     };
 
+    const generateNewName = () => {
+        const type = band.slug.split("-")[0];
+
+        if (type === "chaos") {
+            handleNameChange(generateChaosName());
+        }
+
+        if (type === "chapter") {
+            handleNameChange(generateChapterName());
+        }
+
+        if (type === "eldar") {
+            handleNameChange(generateEldarName());
+        }
+
+        if (type === "sisters") {
+            handleNameChange(generateSistersName());
+        }
+    };
+
     const backHref = `${basePath}/${band.slug}`;
     const showSecondary = hideSecondaryWhenBasic
         ? patternKey !== "basic"
@@ -247,13 +271,19 @@ export default function CustomizerBase({
                         <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-base-content/75">
                             {noun} Name
                         </label>
-                        <input
-                            type="text"
-                            value={band.name}
-                            onChange={(e) => handleNameChange(e.target.value)}
-                            className="input input-bordered w-full rounded-none border-base-300 bg-base-100"
-                            maxLength={50}
-                        />
+                        <div className="flex">
+                            <input
+                                type="text"
+                                value={band.name}
+                                onChange={(e) => handleNameChange(e.target.value)}
+                                className="input input-bordered w-full rounded-none border-base-300 bg-base-100"
+                                maxLength={50}
+                            />
+                            <ActionBtn
+                                title="Random name"
+                                action={generateNewName}
+                            />
+                        </div>
                     </div>
 
                     <ControlRow id="primary-colour" label="Primary colour">
