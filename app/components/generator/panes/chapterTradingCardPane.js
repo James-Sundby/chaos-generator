@@ -4,5 +4,5 @@ import TradingCardPaneBase from "@/app/components/generator/panes/tradingCardPan
 import { modelConfig } from "@/lib/factions/chapter/model";
 
 export default function ChapterTradingCardPane(props) {
-    return <TradingCardPaneBase {...props} modelConfig={modelConfig} />;
+	return <TradingCardPaneBase {...props} modelConfig={modelConfig} />;
 }

@@ -3,16 +3,16 @@ import ChapterTradingCardPane from "@/app/components/generator/panes/chapterTrad
 import { chapterGenerator } from "@/lib/generators/chapter";
 
 export default function ChapterGeneratorView({
-    band,
-    defaultModelKey = "marine",
+	band,
+	defaultModelKey = "marine",
 }) {
-    return (
-        <GeneratorViewShell
-            generatorKey="chapter"
-            generator={chapterGenerator}
-            band={band}
-            defaultModelKey={defaultModelKey}
-            TradingCardPane={ChapterTradingCardPane}
-        />
-    );
+	return (
+		<GeneratorViewShell
+			generatorKey="chapter"
+			generator={chapterGenerator}
+			band={band}
+			defaultModelKey={defaultModelKey}
+			TradingCardPane={ChapterTradingCardPane}
+		/>
+	);
 }

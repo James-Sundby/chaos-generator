@@ -4,5 +4,5 @@ import TradingCardPaneBase from "@/app/components/generator/panes/tradingCardPan
 import { modelConfig } from "@/lib/factions/chaos/model";
 
 export default function ChaosTradingCardPane(props) {
-    return <TradingCardPaneBase {...props} modelConfig={modelConfig} />;
+	return <TradingCardPaneBase {...props} modelConfig={modelConfig} />;
 }
