@@ -105,15 +105,21 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en">
 			<body
-				className={`${inter.className} ${antonSC.variable} min-h-screen bg-base-200 text-base-content antialiased`}
+				className={`${inter.className} ${antonSC.variable} flex min-h-dvh flex-col bg-base-200 text-base-content antialiased`}
 			>
-				<div className="flex min-h-screen flex-col">
+				<div data-site-shell className="flex flex-1 flex-col">
 					<Header />
-					<main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 md:px-8 md:py-10">
+
+					<main
+						data-site-main
+						className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 md:px-8 md:py-10"
+					>
 						{children}
 					</main>
-					<Footer />
 				</div>
+
+				<Footer />
+
 				<Analytics />
 				<SpeedInsights />
 			</body>
