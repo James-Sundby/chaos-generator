@@ -29,7 +29,7 @@ export const metadata = {
 
 export default function Page() {
 	return (
-		<section className="flex flex-1 flex-col max-w-full mx-auto prose prose-sm md:prose-base dark:prose-invert">
+		<section className="info-content mx-auto w-full min-w-0 flex-1 text-sm md:text-base">
 			<h1>Credits & Attribution</h1>
 
 			<h2>Disclaimer</h2>

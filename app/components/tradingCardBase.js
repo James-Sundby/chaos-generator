@@ -36,20 +36,19 @@ export default function TradingCardBase({
 			id="trading-card"
 			className="relative flex w-full flex-col overflow-hidden rounded-none border-12 border-primary bg-white text-neutral-content shadow-xl"
 		>
-			<div className="relative flex h-[50svh] items-center justify-center p-2">
+			<div className="relative flex h-[40svh] items-center justify-center p-2">
 				<Model {...modelProps} />
 			</div>
 
 			<div className="flex flex-col gap-4 bg-base-200/80 p-5">
 				<div className="flex flex-col gap-2">
-					<div className="flex h-8 gap-1" aria-label="Color palette">
+					<div className="flex h-8 gap-1" >
 						{swatchIndices.map((i) => (
 							<div
 								key={i}
 								className="tooltip flex-1 rounded-none border border-black/5"
 								data-tip={colors[i]?.name}
 								style={getSwatchStyle(colors[i])}
-								// aria-label={colors[i]?.name}
 								title={colors[i]?.name}
 							/>
 						))}

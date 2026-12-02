@@ -32,7 +32,7 @@ export const metadata = {
 
 export default function Page() {
 	return (
-		<section className="flex flex-1 flex-col max-w-full mx-auto prose prose-sm md:prose-base dark:prose-invert">
+		<section className="info-content mx-auto w-full min-w-0 flex-1 text-sm md:text-base">
 			<h1>Help</h1>
 
 			<h2>Scheme ID Update - March 20th, 2026</h2>
@@ -62,7 +62,7 @@ export default function Page() {
 					<code>eldar-twilightbound-989898-6d655f-2c9bcc-8-analogous</code>
 				</li>
 			</ul>
-			<div className="divider"></div>
+			<div className="divider" />
 			<h2>Colour Hex Changes - May 5th, 2025</h2>
 			<p>
 				I&apos;ve recently updated the colour codes to match Citadel paint
@@ -95,7 +95,7 @@ export default function Page() {
 				</Link>{" "}
 				to generate a fresh ID.
 			</p>
-			<div className="divider"></div>
+			<div className="divider" />
 			<h2>Updating Your ID</h2>
 			<p>
 				If your old id used a metal code (like <code>ihs</code>), you now need
@@ -109,35 +109,32 @@ export default function Page() {
 				<code>wolves-of-the-bastion-1C191A-35468F-a99d95-arms</code>
 			</p>
 
-			<table className="table w-full">
-				<thead>
-					<tr>
-						<th>Preview</th>
-						<th>Code</th>
-						<th>New Hex Code</th>
-					</tr>
-				</thead>
-				<tbody>
-					{metals.map((metal) => (
-						<tr key={metal.code}>
-							<td>
-								<div
-									style={{
-										backgroundColor: metal.hex2,
-										width: "2rem",
-										height: "1.5rem",
-										borderRadius: "0.25rem",
-										border: "1px solid #ccc",
-									}}
-									title={metal.hex2}
-								></div>
-							</td>
-							<td>{metal.code}</td>
-							<td>{metal.hex2}</td>
+			<div className="overflow-x-auto rounded-box border border-base-300">
+				<table className="table table-zebra w-full">
+					<thead>
+						<tr>
+							<th>Preview</th>
+							<th>Code</th>
+							<th>New Hex Code</th>
 						</tr>
-					))}
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						{metals.map((metal) => (
+							<tr key={metal.code}>
+								<td>
+									<div
+										className="h-6 w-8 rounded-sm border border-base-content/20"
+										style={{ backgroundColor: metal.hex2 }}
+										title={metal.hex2}
+									/>
+								</td>
+								<td className="font-mono">{metal.code}</td>
+								<td className="font-mono">{metal.hex2}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
 		</section>
 	);
 }
