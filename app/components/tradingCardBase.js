@@ -1,73 +1,51 @@
-function getSwatchStyle(color) {
-    if (!color) {
-        return { backgroundColor: "transparent" };
-    }
-
-    if (color.type === "Metallic" && color.metallic) {
-        return {
-            background: `radial-gradient(
-                circle at 32% 28%,
-                ${color.metallic.highlight} 0%,
-                ${color.metallic.mid} 32%,
-                ${color.metallic.shadow} 78%,
-                ${color.metallic.shadow} 100%
-            )`,
-        };
-    }
-
-    return {
-        backgroundColor: color.hex,
-    };
-}
+import { getSwatchStyle } from "@/utils/getSwatchStyle";
 
 export default function TradingCardBase({
-    Model,
-    modelProps,
-    swatchIndices,
-    colors = [],
-    slug,
+	Model,
+	modelProps,
+	swatchIndices,
+	colors = [],
+	slug,
 }) {
-    const paletteNames = swatchIndices
-        .map((i) => colors[i]?.name)
-        .filter(Boolean);
+	const paletteNames = swatchIndices
+		.map((i) => colors[i]?.name)
+		.filter(Boolean);
 
-    return (
-        <div
-            id="trading-card"
-            className="relative flex w-full flex-col overflow-hidden rounded-none border-12 border-primary bg-white text-neutral-content shadow-xl"
-        >
-            <div className="relative flex h-[50svh] items-center justify-center p-2">
-                <Model {...modelProps} />
-            </div>
+	return (
+		<div
+			id="trading-card"
+			className="relative flex w-full flex-1 flex-col overflow-hidden rounded-none border-4 border-primary bg-white text-neutral-content shadow-lg md:flex-auto md:border-8"
+		>
+			<div className="relative flex min-h-40 flex-1 items-center justify-center md:min-h-[clamp(200px,34dvh,320px)] md:flex-auto">
+				<div className="absolute inset-2 flex items-center justify-center [&>svg]:h-full [&>svg]:w-full">
+					<Model {...modelProps} />
+				</div>
+			</div>
 
-            <div className="flex flex-col gap-4 bg-base-200/80 p-5">
-                <div className="flex flex-col gap-2">
-                    <div className="flex h-8 gap-1" aria-label="Color palette">
-                        {swatchIndices.map((i) => (
-                            <div
-                                key={i}
-                                className="tooltip flex-1 rounded-none border border-black/5"
-                                data-tip={colors[i]?.name}
-                                style={getSwatchStyle(colors[i])}
-                                // aria-label={colors[i]?.name}
-                                title={colors[i]?.name}
-                            />
-                        ))}
-                    </div>
-                </div>
+			<div className="flex shrink-0 flex-col gap-2 bg-base-200 p-3 md:gap-3 md:p-4 ">
+				<div className="flex h-6 gap-1 md:h-8">
+					{swatchIndices.map((i) => (
+						<div
+							key={i}
+							className="tooltip flex-1 rounded-none border border-black/5"
+							data-tip={colors[i]?.name}
+							style={getSwatchStyle(colors[i])}
+							title={colors[i]?.name}
+						/>
+					))}
+				</div>
 
-                <div className="flex flex-col gap-4">
-                    {paletteNames.length > 0 && (
-                        <p className="text-[14px] font-bold uppercase tracking-[0.08em] text-base-content">
-                            {paletteNames.join(", ")}
-                        </p>
-                    )}
+				{paletteNames.length > 0 && (
+					<p className="text-sm font-semibold leading-snug text-base-content">
+						{paletteNames.join(", ")}
+					</p>
+				)}
 
-                    <p className="max-w-full break-all border-t border-base-content/55 pt-4 font-mono text-sm text-base-content/75">
-                        <span className="font-bold">ID: </span>{slug}
-                    </p>
-                </div>
-            </div>
-        </div>
-    );
+				<p className="max-w-full break-all border-t border-base-content/20 pt-2 font-mono text-xs text-base-content/65">
+					<span className="font-bold">ID: </span>
+					{slug}
+				</p>
+			</div>
+		</div>
+	);
 }

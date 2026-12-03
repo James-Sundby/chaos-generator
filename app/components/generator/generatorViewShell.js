@@ -1,152 +1,143 @@
 import GeneratorActions from "@/app/components/generator/generatorActions";
 import GeneratorModelProvider from "@/app/components/generator/generatorModelProvider";
 import GeneratorModelSwitcher from "@/app/components/generator/generatorModelSwitcher";
+import PaintPalette from "@/app/components/generator/paintPalette";
 
-function pickStableText(options = [], seed = "") {
-    if (!options.length) return null;
+function formatLabel(value) {
+	if (!value) return "";
 
-    let hash = 0;
+	if (String(value).toLowerCase() === "splitcomplementary") {
+		return "Split Complementary";
+	}
 
-    for (let i = 0; i < seed.length; i += 1) {
-        hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-    }
-
-    return options[hash % options.length];
-}
-
-function formatMode(mode) {
-    if (!mode) return "";
-
-    const normalized = String(mode).toLowerCase();
-
-    if (normalized === "splitcomplementary") {
-        return "Split Complementary";
-    }
-
-    return String(mode)
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replace(/[-_]/g, " ")
-        .replace(/\b\w/g, (char) => char.toUpperCase());
+	return String(value)
+		.replace(/([a-z])([A-Z])/g, "$1 $2")
+		.replace(/[-_]/g, " ")
+		.replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 export default function GeneratorViewShell({
-    generatorKey,
-    generator,
-    band,
-    defaultModelKey,
-    TradingCardPane,
+	generatorKey,
+	generator,
+	band,
+	defaultModelKey,
+	TradingCardPane,
+	getSwatchIndices,
 }) {
-    const copy = generator.copy ?? {};
-    const faction = generator.faction ?? {};
+	const copy = generator.copy ?? {};
+	const faction = generator.faction ?? {};
 
-    const modelOptions = generator.modelOptions ?? [];
-    const hasMultipleModels = modelOptions.length > 1;
+	const modelOptions = generator.modelOptions ?? [];
+	const hasMultipleModels = modelOptions.length > 1;
 
-    const displayName =
-        band?.name ?? band?.warbandName ?? `Unknown ${generator.variant}`;
+	const displayName =
+		band?.name ?? band?.warbandName ?? `Unknown ${generator.variant}`;
 
-    const prettyMode = formatMode(band?.mode);
+	const { colors = [], pattern } = band ?? {};
 
-    const heroDescription =
-        pickStableText(copy.heroDescriptions ?? [], band?.slug ?? displayName) ??
-        copy.heroDescription ??
-        "Technical readouts indicate a viable faction identity suitable for refinement, customization, or archive preservation.";
+	const swatchIndices = getSwatchIndices({
+		colors,
+		pattern,
+		band,
+	});
 
-    return (
-        <GeneratorModelProvider
-            modelOptions={modelOptions}
-            defaultModelKey={defaultModelKey}
-        >
-            <section className="mx-auto my-auto flex w-full max-w-7xl flex-col items-center justify-center gap-6 md:flex-row md:items-stretch lg:gap-16">
-                <TradingCardPane band={band} displayName={displayName} />
+	const usedColors = swatchIndices
+		.map((index) => colors[index])
+		.filter(Boolean);
 
-                <div className="flex w-full max-w-105 flex-col gap-4 md:flex-1">
-                    <div className="hidden md:block">
-                        <h1 className="hidden text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl md:block">
-                            {displayName}
-                        </h1>
+	const prettyMode = formatLabel(band?.mode);
+	const prettyPattern = formatLabel(band?.pattern);
 
-                        <p className="mt-4 max-w-xl text-sm leading-relaxed text-base-content/75 md:text-base">
-                            {heroDescription}
-                        </p>
-                    </div>
+	return (
+		<GeneratorModelProvider
+			modelOptions={modelOptions}
+			defaultModelKey={defaultModelKey}
+		>
+			<section
+				data-generator-view
+				className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col items-center gap-3 md:my-auto md:grid md:min-h-min md:max-h-170 md:flex-[1_1_0px] md:grid-cols-[repeat(2,minmax(0,420px))] md:items-stretch md:justify-center md:gap-6 lg:gap-16"
+			>
+				<div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-y-auto md:min-w-0 md:overflow-visible">
+					<div className="flex min-h-full w-full max-w-105 shrink-0 flex-col md:min-h-0 md:flex-auto">
+						<TradingCardPane
+							band={band}
+							displayName={displayName}
+							swatchIndices={swatchIndices}
+						/>
+					</div>
+				</div>
 
-                    {hasMultipleModels && (
-                        <div className="hidden py-4 md:block">
-                            <div className="mb-4 flex items-center justify-between gap-4">
-                                <span className="text-sm font-bold uppercase tracking-[0.18em]">
-                                    {copy.modelSectionLabel ?? "Model Designation"}
-                                </span>
-                            </div>
+				<div className="flex w-full max-w-105 shrink-0 flex-col md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5dvh,1rem)]">
+					{" "}
+					<div className="hidden md:block">
+						<h1 className="text-3xl font-black uppercase leading-none tracking-tight lg:text-4xl">
+							{displayName}
+						</h1>
 
-                            <GeneratorModelSwitcher className="join flex w-full" />
-                        </div>
-                    )}
+						<p
+							className={`mt-2 text-sm font-semibold ${faction.textClass ?? ""
+								}`}
+						>
+							{copy.classification ?? generator.variant}
+						</p>
+					</div>
+					{hasMultipleModels && (
+						<div className="hidden md:block">
+							<h2 className="mb-2 text-sm font-bold">Model</h2>
 
-                    <div className="hidden border-b border-base-300 pb-4 md:block">
-                        <div className="flex flex-wrap gap-x-8 gap-y-4">
-                            <div>
-                                <span className="mb-1 block text-[10px] uppercase tracking-[0.2em] text-base-content/75">
-                                    Classification
-                                </span>
-                                <span
-                                    className={`text-sm font-bold uppercase ${faction.textClass ?? ""
-                                        }`}
-                                >
-                                    {copy.classification ?? generator.variant}
-                                </span>
-                            </div>
+							<GeneratorModelSwitcher className="join flex w-full" />
+						</div>
+					)}
+					<div className="hidden md:block">
+						<PaintPalette colors={usedColors} />
+					</div>
+					<div className="hidden border-t border-base-300 pt-4 md:block">
+						<dl className="grid grid-cols-2 gap-4">
+							{prettyPattern && (
+								<div>
+									<dt className="text-xs text-base-content/65">Pattern</dt>
 
-                            {prettyMode && (
-                                <div>
-                                    <span className="mb-1 block text-[10px] uppercase tracking-[0.2em] text-base-content/75">
-                                        Palette Mode
-                                    </span>
-                                    <span className="text-sm font-bold uppercase">
-                                        {prettyMode}
-                                    </span>
-                                </div>
-                            )}
+									<dd className="mt-1 text-sm font-semibold">
+										{prettyPattern}
+									</dd>
+								</div>
+							)}
 
-                            {band?.source && (
-                                <div>
-                                    <span className="mb-1 block text-[10px] uppercase tracking-[0.2em] text-base-content/75">
-                                        {copy.sourceLabel ?? "Source"}
-                                    </span>
-                                    <span className="text-sm font-bold uppercase">
-                                        {band.source}
-                                    </span>
-                                </div>
-                            )}
+							{prettyMode && (
+								<div>
+									<dt className="text-xs text-base-content/65">Palette Mode</dt>
 
-                            <div>
-                                <span className="mb-1 block text-[10px] uppercase tracking-[0.2em] text-base-content/75">
-                                    Archive Status
-                                </span>
-                                <span
-                                    className={`inline-block px-2 py-1 text-xs font-bold uppercase tracking-[0.15em] ${faction.badgeClass ?? "badge-primary"
-                                        }`}
-                                >
-                                    {copy.statusLabel ?? "Active"}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+									<dd className="mt-1 text-sm font-semibold">{prettyMode}</dd>
+								</div>
+							)}
 
-                    <GeneratorActions
-                        createAction={generator.createAction}
-                        noun={generator.noun}
-                        variant={generator.variant}
-                        painterPath={generator.painterPath}
-                        basePath={generator.basePath}
-                        copy={copy}
-                        group={generator.group}
-                        generatorKey={generatorKey}
-                        band={band}
-                        displayName={displayName}
-                    />
-                </div>
-            </section>
-        </GeneratorModelProvider>
-    );
+							{band?.source && (
+								<div>
+									<dt className="text-xs text-base-content/65">
+										{copy.sourceLabel ?? "Source"}
+									</dt>
+
+									<dd className="mt-1 text-sm font-semibold">{band.source}</dd>
+								</div>
+							)}
+						</dl>
+					</div>
+					<div className="shrink-0 border-t border-base-300 pt-3 pb-[env(safe-area-inset-bottom)] md:pb-0 md:pt-4">
+						<GeneratorActions
+							createAction={generator.createAction}
+							noun={generator.noun}
+							variant={generator.variant}
+							painterPath={generator.painterPath}
+							basePath={generator.basePath}
+							copy={copy}
+							group={generator.group}
+							generatorKey={generatorKey}
+							band={band}
+							displayName={displayName}
+						/>
+					</div>
+				</div>
+			</section>
+		</GeneratorModelProvider>
+	);
 }

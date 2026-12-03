@@ -5,36 +5,38 @@ import { createContext, useContext, useMemo, useState } from "react";
 const GeneratorModelContext = createContext(null);
 
 export default function GeneratorModelProvider({
-    modelOptions = [],
-    defaultModelKey,
-    children,
+	modelOptions = [],
+	defaultModelKey,
+	children,
 }) {
-    const [modelKey, setModelKey] = useState(
-        defaultModelKey ?? modelOptions[0]?.key
-    );
+	const [modelKey, setModelKey] = useState(
+		defaultModelKey ?? modelOptions[0]?.key,
+	);
 
-    const value = useMemo(
-        () => ({
-            modelKey,
-            setModelKey,
-            modelOptions,
-        }),
-        [modelKey, modelOptions]
-    );
+	const value = useMemo(
+		() => ({
+			modelKey,
+			setModelKey,
+			modelOptions,
+		}),
+		[modelKey, modelOptions],
+	);
 
-    return (
-        <GeneratorModelContext.Provider value={value}>
-            {children}
-        </GeneratorModelContext.Provider>
-    );
+	return (
+		<GeneratorModelContext.Provider value={value}>
+			{children}
+		</GeneratorModelContext.Provider>
+	);
 }
 
 export function useGeneratorModel() {
-    const context = useContext(GeneratorModelContext);
+	const context = useContext(GeneratorModelContext);
 
-    if (!context) {
-        throw new Error("useGeneratorModel must be used within GeneratorModelProvider");
-    }
+	if (!context) {
+		throw new Error(
+			"useGeneratorModel must be used within GeneratorModelProvider",
+		);
+	}
 
-    return context;
+	return context;
 }

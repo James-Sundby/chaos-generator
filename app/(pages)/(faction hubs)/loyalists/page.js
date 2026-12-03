@@ -1,113 +1,118 @@
+import {
+	createChapterAndGo,
+	createSistersAndGo,
+} from "@/app/(actions)/serverActions";
 import FactionHub from "@/app/components/factionHub";
-import { createChapterAndGo, createSistersAndGo } from "@/app/(actions)/serverActions";
 import { meta as chapterMeta } from "@/lib/factions/chapter/meta";
 import { meta as sistersMeta } from "@/lib/factions/sisters/meta";
 
 export const metadata = {
-    title: "Loyalist Forge",
-    description:
-        "Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
-    alternates: {
-        canonical: "/loyalists",
-    },
-    openGraph: {
-        title: "Loyalist Forge | Chapter Generator",
-        description:
-            "Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
-        url: "/loyalists",
-        images: [
-            {
-                url: "/card.png",
-                width: 1200,
-                height: 630,
-                alt: "Line-art image of a Space Marine. Text overlay: Stuck with primer? Generate a chapter and break the block.",
-            },
-        ],
-    },
-    twitter: {
-        title: "Loyalist Forge | Chapter Generator",
-        description:
-            "Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
-        images: ["/card.png"],
-    },
+	title: "Loyalist Forge",
+	description:
+		"Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
+	alternates: {
+		canonical: "/loyalists",
+	},
+	openGraph: {
+		title: "Loyalist Forge | Chapter Generator",
+		description:
+			"Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
+		url: "/loyalists",
+		images: [
+			{
+				url: "/card.png",
+				width: 1200,
+				height: 630,
+				alt: "Line-art image of a Space Marine. Text overlay: Stuck with primer? Generate a chapter and break the block.",
+			},
+		],
+	},
+	twitter: {
+		title: "Loyalist Forge | Chapter Generator",
+		description:
+			"Generate paint schemes for loyalist Imperial forces, including Space Marines and other defenders of the Throne.",
+		images: ["/card.png"],
+	},
 };
 
 const testPaint = { name: "Test", hex: "#d6d6d6", type: "Base" };
 
 const loyalistCards = [
-    {
-        key: "space-marines",
-        label: "Astartes",
-        title: "SPACE\nMARINES",
-        mobileTitle: "SPACE MARINES",
-        body: "Generate schemes worthy of the Adeptus Astartes, from ancient brotherhoods to newly founded scions of the Imperium.",
-        tags: ["Space Marines"],
-        href: "/chapter",
-        createAction: createChapterAndGo,
-        noun: chapterMeta.noun,
-        generateLabel: chapterMeta.copy.generateLabel,
-        accentBarClass: chapterMeta.faction.accentBarClass,
-        badgeClass: chapterMeta.faction.badgeClass,
-        buttonClass: chapterMeta.buttonTheme,
-        ghostModel: "chapter",
-        ghostModelProps: {
-            primary: testPaint,
-            secondary: testPaint,
-            trim: testPaint,
-            pattern: "Shoulders",
-        },
-        status: "live",
-    },
-    {
-        key: "sisters",
-        label: "Sororitas",
-        title: "SISTERS\nOF\nBATTLE",
-        mobileTitle: "SISTERS OF BATTLE",
-        body: "Generate sacred armour schemes for the Adepta Sororitas, with disciplined heraldry, ceremonial contrast, and colours fit for the Emperor's most zealous daughters.",
-        tags: ["Adepta Sororitas"],
-        href: "/sisters",
-        createAction: createSistersAndGo,
-        noun: sistersMeta.noun,
-        generateLabel: sistersMeta.copy.generateLabel,
-        accentBarClass: sistersMeta.faction.accentBarClass,
-        badgeClass: sistersMeta.faction.badgeClass,
-        buttonClass: sistersMeta.buttonTheme,
-        ghostModel: "sisters",
-        ghostModelProps: {
-            primary: testPaint,
-            secondary: testPaint,
-            edge: testPaint,
-            accent: testPaint,
-            pattern: "1",
-        },
-        status: "live",
-    },
+	{
+		key: "space-marines",
+		label: "Astartes",
+		title: "SPACE\nMARINES",
+		mobileTitle: "SPACE MARINES",
+		// body: "Generate schemes worthy of the Adeptus Astartes, from ancient brotherhoods to newly founded scions of the Imperium.",
+		tags: ["Space Marines"],
+		href: "/chapter",
+		createAction: createChapterAndGo,
+		noun: chapterMeta.noun,
+		generateLabel: chapterMeta.copy.generateLabel,
+		accentBarClass: chapterMeta.faction.accentBarClass,
+		badgeClass: chapterMeta.faction.badgeClass,
+		buttonClass: chapterMeta.buttonTheme,
+		borderClass: "border-faction-loyalist",
+		ghostModel: "chapter",
+		ghostModelProps: {
+			primary: testPaint,
+			secondary: testPaint,
+			trim: testPaint,
+			pattern: "Shoulders",
+		},
+		status: "live",
+	},
+	{
+		key: "sisters",
+		label: "Sororitas",
+		title: "SISTERS\nOF\nBATTLE",
+		mobileTitle: "SISTERS OF BATTLE",
+		// body: "Generate sacred armour schemes for the Adepta Sororitas, with disciplined heraldry, ceremonial contrast, and colours fit for the Emperor's most zealous daughters.",
+		tags: ["Adepta Sororitas"],
+		href: "/sisters",
+		createAction: createSistersAndGo,
+		noun: sistersMeta.noun,
+		generateLabel: sistersMeta.copy.generateLabel,
+		accentBarClass: sistersMeta.faction.accentBarClass,
+		badgeClass: sistersMeta.faction.badgeClass,
+		buttonClass: sistersMeta.buttonTheme,
+		borderClass: "border-faction-loyalist",
+		ghostModel: "sisters",
+		ghostModelProps: {
+			primary: testPaint,
+			secondary: testPaint,
+			edge: testPaint,
+			accent: testPaint,
+			pattern: "1",
+		},
+		status: "live",
+	},
 ];
 
 export default function LoyalistsPage() {
-    return (
-        <FactionHub
-            eyebrow="Loyalist Archive"
-            title="Loyalist Forge"
-            intro="Generate schemes for the Imperium's loyal defenders, from the Adeptus Astartes to other faithful servants of the Throne."
-            cards={loyalistCards}
-            cogitator={{
-                eyebrow: "Loyalist Archive",
-                title: "Sanctioned Access",
-                lines: [
-                    "> Imperial heraldry protocols active.",
-                    "> Approved chapter records available for review.",
-                    "> Additional loyalist designations pending archive expansion.",
-                    "> Clearance maintained.",
-                ],
-            }}
-            meta={{
-                archive: "Imperial Archive",
-                era: "M41",
-                location: "Segmentum Solar // Sol",
-                status: "Status: Operational",
-                statusClassName: "text-faction-loyalist",
-            }}
-        />
-    );
+	return (
+		<FactionHub
+			eyebrow="Loyalist Archive"
+			title="Loyalists"
+			intro="Generate schemes for the Imperium's loyal defenders, from the Adeptus Astartes to other faithful servants of the Throne."
+			cards={loyalistCards}
+			cogitator={{
+				eyebrow: "Loyalist Archive",
+				title: "Sanctioned Access",
+				lines: [
+					"> Imperial heraldry protocols active.",
+					"> Approved chapter records available for review.",
+					"> Additional loyalist designations pending archive expansion.",
+					"> Clearance maintained.",
+				],
+			}}
+			meta={{
+				archive: "Imperial Archive",
+				era: "M41",
+				location: "Segmentum Solar // Sol",
+				status: "Status: Operational",
+				statusClassName: "text-faction-loyalist",
+			}}
+		/>
+	);
 }
