@@ -45,25 +45,25 @@ function SelectControl({ id, options, value, onChange, ariaLabel }) {
 		>
 			{isGrouped
 				? Object.entries(options).map(([group, items]) => (
-						<optgroup key={group} label={group}>
-							{items.map((opt) => (
-								<option
-									key={opt.value || opt.hex || opt.code}
-									value={opt.value || opt.hex || opt.code}
-								>
-									{opt.name}
-								</option>
-							))}
-						</optgroup>
-					))
+					<optgroup key={group} label={group}>
+						{items.map((opt) => (
+							<option
+								key={opt.value || opt.hex || opt.code}
+								value={opt.value || opt.hex || opt.code}
+							>
+								{opt.name}
+							</option>
+						))}
+					</optgroup>
+				))
 				: options.map((opt) => (
-						<option
-							key={opt.value || opt.hex || opt.code}
-							value={opt.value || opt.hex || opt.code}
-						>
-							{opt.name}
-						</option>
-					))}
+					<option
+						key={opt.value || opt.hex || opt.code}
+						value={opt.value || opt.hex || opt.code}
+					>
+						{opt.name}
+					</option>
+				))}
 		</select>
 	);
 }
@@ -228,7 +228,7 @@ export default function CustomizerBase({
 						))}
 					</div>
 				)}
-				<div className="grid min-h-[clamp(22rem,55dvh,30rem)] flex-1 md:min-h-min">
+				<div className="grid min-h-[clamp(22rem,55svh,30rem)] flex-1 md:min-h-min">
 					<TradingCardBase
 						Model={Model}
 						modelProps={modelProps}
@@ -239,7 +239,7 @@ export default function CustomizerBase({
 				</div>
 			</div>
 
-			<div className="flex w-full max-w-105 flex-col gap-4 md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5dvh,1rem)]">
+			<div className="flex w-full max-w-105 flex-col gap-4 md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5svh,1rem)]">
 				<div className="hidden md:block">
 					<h1 className="text-3xl font-black uppercase leading-none tracking-tight lg:text-4xl">
 						Customize {noun}
@@ -266,7 +266,7 @@ export default function CustomizerBase({
 					</div>
 				)}
 
-				<div className="flex flex-col gap-3 md:gap-[clamp(0.5rem,1.2dvh,0.75rem)]">
+				<div className="flex flex-col gap-3 md:gap-[clamp(0.5rem,1.2svh,0.75rem)]">
 					<div>
 						<label
 							htmlFor={`${generatorKey}-name`}
@@ -389,7 +389,7 @@ export default function CustomizerBase({
 					</ControlRow>
 				</div>
 
-				<div className="shrink-0 border-t border-base-300 pt-3 md:pt-[clamp(0.5rem,1.5dvh,1rem)]">
+				<div className="shrink-0 border-t border-base-300 pt-3 md:pt-[clamp(0.5rem,1.5svh,1rem)]">
 					<button
 						type="button"
 						className="btn btn-primary w-full rounded-none capitalize"

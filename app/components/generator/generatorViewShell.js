@@ -67,7 +67,7 @@ export default function GeneratorViewShell({
 					</div>
 				</div>
 
-				<div className="flex w-full max-w-105 shrink-0 flex-col md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5dvh,1rem)]">
+				<div className="flex w-full max-w-105 shrink-0 flex-col md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5svh,1rem)]">
 					{" "}
 					<div className="hidden md:block">
 						<h1 className="text-3xl font-black uppercase leading-none tracking-tight lg:text-4xl">
