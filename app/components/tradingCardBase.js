@@ -16,7 +16,7 @@ export default function TradingCardBase({
 			id="trading-card"
 			className="relative flex w-full flex-1 flex-col overflow-hidden rounded-none border-4 border-primary bg-white text-neutral-content shadow-lg md:flex-auto md:border-8"
 		>
-			<div className="relative flex min-h-40 flex-1 items-center justify-center md:min-h-[clamp(200px,34dvh,320px)] md:flex-auto">
+			<div className="relative flex min-h-40 flex-1 items-center justify-center md:min-h-[clamp(200px,34svh,320px)] md:flex-auto">
 				<div className="absolute inset-2 flex items-center justify-center [&>svg]:h-full [&>svg]:w-full">
 					<Model {...modelProps} />
 				</div>

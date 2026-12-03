@@ -105,7 +105,7 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en">
 			<body
-				className={`${inter.className} ${antonSC.variable} flex min-h-dvh flex-col bg-base-200 text-base-content antialiased`}
+				className={`${inter.className} ${antonSC.variable} flex min-h-svh flex-col bg-base-200 text-base-content antialiased`}
 			>
 				<div data-site-shell className="flex flex-1 flex-col">
 					<Header />

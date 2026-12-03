@@ -2,326 +2,326 @@
 
 /* Light theme */
 @plugin "daisyui/theme" {
-	name: "archivist";
-	default: true;
-	prefersdark: false;
-	color-scheme: "light";
+  name: "archivist";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
 
-	/* archive surfaces */
-	--color-base-100: oklch(97.5% 0 0);
-	--color-base-200: oklch(95.8% 0 0);
-	--color-base-300: oklch(91.5% 0.01 85);
-	--color-base-content: oklch(17% 0 0);
+  /* archive surfaces */
+  --color-base-100: oklch(97.5% 0 0);
+  --color-base-200: oklch(95.8% 0 0);
+  --color-base-300: oklch(91.5% 0.01 85);
+  --color-base-content: oklch(17% 0 0);
 
-	/* archivist seal */
-	--color-primary: oklch(70% 0.14 85);
-	--color-primary-content: oklch(18% 0.03 85);
+  /* archivist seal */
+  --color-primary: oklch(70% 0.14 85);
+  --color-primary-content: oklch(18% 0.03 85);
 
-	/* structural metal */
-	--color-secondary: oklch(42% 0.01 80);
-	--color-secondary-content: oklch(97% 0 0);
+  /* structural metal */
+  --color-secondary: oklch(42% 0.01 80);
+  --color-secondary-content: oklch(97% 0 0);
 
-	/* restrained utility accent */
-	--color-accent: oklch(58% 0.04 70);
-	--color-accent-content: oklch(98% 0 0);
+  /* restrained utility accent */
+  --color-accent: oklch(58% 0.04 70);
+  --color-accent-content: oklch(98% 0 0);
 
-	--color-neutral: oklch(26% 0.01 260);
-	--color-neutral-content: oklch(88% 0.01 260);
+  --color-neutral: oklch(26% 0.01 260);
+  --color-neutral-content: oklch(88% 0.01 260);
 
-	--color-info: oklch(58% 0.09 245);
-	--color-info-content: oklch(97% 0.01 245);
+  --color-info: oklch(58% 0.09 245);
+  --color-info-content: oklch(97% 0.01 245);
 
-	--color-success: oklch(68% 0.1 155);
-	--color-success-content: oklch(18% 0.02 155);
+  --color-success: oklch(68% 0.1 155);
+  --color-success-content: oklch(18% 0.02 155);
 
-	--color-warning: oklch(78% 0.13 85);
-	--color-warning-content: oklch(20% 0.03 85);
+  --color-warning: oklch(78% 0.13 85);
+  --color-warning-content: oklch(20% 0.03 85);
 
-	--color-error: oklch(56% 0.16 28);
-	--color-error-content: oklch(96% 0.02 28);
+  --color-error: oklch(56% 0.16 28);
+  --color-error-content: oklch(96% 0.02 28);
 
-	--radius-selector: 0rem;
-	--radius-field: 0rem;
-	--radius-box: 0rem;
-	--size-selector: 0.25rem;
-	--size-field: 0.25rem;
-	--border: 1px;
-	--depth: 0;
-	--noise: 0;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 /* Dark theme */
 @plugin "daisyui/theme" {
-	name: "archivist-dark";
-	default: false;
-	prefersdark: true;
-	color-scheme: "dark";
+  name: "archivist-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
 
-	/* archive vault surfaces */
-	--color-base-100: oklch(18% 0.01 260);
-	--color-base-200: oklch(21% 0.01 260);
-	--color-base-300: oklch(26% 0.01 260);
-	--color-base-content: oklch(91% 0.01 85);
+  /* archive vault surfaces */
+  --color-base-100: oklch(18% 0.01 260);
+  --color-base-200: oklch(21% 0.01 260);
+  --color-base-300: oklch(26% 0.01 260);
+  --color-base-content: oklch(91% 0.01 85);
 
-	/* archivist seal gold - slightly brighter in dark mode */
-	--color-primary: oklch(76% 0.14 85);
-	--color-primary-content: oklch(18% 0.03 85);
+  /* archivist seal gold - slightly brighter in dark mode */
+  --color-primary: oklch(76% 0.14 85);
+  --color-primary-content: oklch(18% 0.03 85);
 
-	/* structural metal */
-	--color-secondary: oklch(62% 0.015 85);
-	--color-secondary-content: oklch(16% 0.01 85);
+  /* structural metal */
+  --color-secondary: oklch(62% 0.015 85);
+  --color-secondary-content: oklch(16% 0.01 85);
 
-	/* restrained utility accent */
-	--color-accent: oklch(66% 0.05 75);
-	--color-accent-content: oklch(16% 0.01 75);
+  /* restrained utility accent */
+  --color-accent: oklch(66% 0.05 75);
+  --color-accent-content: oklch(16% 0.01 75);
 
-	--color-neutral: oklch(28% 0.01 260);
-	--color-neutral-content: oklch(88% 0.01 260);
+  --color-neutral: oklch(28% 0.01 260);
+  --color-neutral-content: oklch(88% 0.01 260);
 
-	--color-info: oklch(68% 0.1 245);
-	--color-info-content: oklch(18% 0.02 245);
+  --color-info: oklch(68% 0.1 245);
+  --color-info-content: oklch(18% 0.02 245);
 
-	--color-success: oklch(74% 0.11 155);
-	--color-success-content: oklch(18% 0.02 155);
+  --color-success: oklch(74% 0.11 155);
+  --color-success-content: oklch(18% 0.02 155);
 
-	--color-warning: oklch(82% 0.13 85);
-	--color-warning-content: oklch(20% 0.03 85);
+  --color-warning: oklch(82% 0.13 85);
+  --color-warning-content: oklch(20% 0.03 85);
 
-	--color-error: oklch(66% 0.16 28);
-	--color-error-content: oklch(18% 0.03 28);
+  --color-error: oklch(66% 0.16 28);
+  --color-error-content: oklch(18% 0.03 28);
 
-	--radius-selector: 0rem;
-	--radius-field: 0rem;
-	--radius-box: 0rem;
-	--size-selector: 0.25rem;
-	--size-field: 0.25rem;
-	--border: 1px;
-	--depth: 0;
-	--noise: 0;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 @plugin "daisyui" {
-	themes:
-		archivist --default,
-		archivist-dark --prefersdark;
+  themes:
+    archivist --default,
+    archivist-dark --prefersdark;
 }
 
 /* Faction identity tokens - light defaults */
 :root {
-	--faction-loyalist: oklch(52% 0.11 250);
-	--faction-loyalist-soft: oklch(90% 0.03 250);
+  --faction-loyalist: oklch(52% 0.11 250);
+  --faction-loyalist-soft: oklch(90% 0.03 250);
 
-	--faction-chaos: oklch(50% 0.17 28);
-	--faction-chaos-soft: oklch(91% 0.03 28);
+  --faction-chaos: oklch(50% 0.17 28);
+  --faction-chaos-soft: oklch(91% 0.03 28);
 
-	--faction-xenos: oklch(60% 0.12 200);
-	--faction-xenos-soft: oklch(91% 0.03 200);
-	--font-anton-sc: "Anton SC", sans-serif;
+  --faction-xenos: oklch(60% 0.12 200);
+  --faction-xenos-soft: oklch(91% 0.03 200);
+  --font-anton-sc: "Anton SC", sans-serif;
 }
 
 /* Faction tuning for dark mode */
 :root:has(html[data-theme="archivist-dark"]),
 html[data-theme="archivist-dark"] {
-	--faction-loyalist: oklch(70% 0.1 250);
-	--faction-loyalist-soft: oklch(30% 0.03 250);
+  --faction-loyalist: oklch(70% 0.1 250);
+  --faction-loyalist-soft: oklch(30% 0.03 250);
 
-	--faction-chaos: oklch(68% 0.15 28);
-	--faction-chaos-soft: oklch(31% 0.04 28);
+  --faction-chaos: oklch(68% 0.15 28);
+  --faction-chaos-soft: oklch(31% 0.04 28);
 
-	--faction-xenos: oklch(74% 0.11 200);
-	--faction-xenos-soft: oklch(32% 0.03 200);
+  --faction-xenos: oklch(74% 0.11 200);
+  --faction-xenos-soft: oklch(32% 0.03 200);
 }
 
 @theme {
-	--color-faction-loyalist: var(--faction-loyalist);
-	--color-faction-loyalist-soft: var(--faction-loyalist-soft);
+  --color-faction-loyalist: var(--faction-loyalist);
+  --color-faction-loyalist-soft: var(--faction-loyalist-soft);
 
-	--color-faction-chaos: var(--faction-chaos);
-	--color-faction-chaos-soft: var(--faction-chaos-soft);
+  --color-faction-chaos: var(--faction-chaos);
+  --color-faction-chaos-soft: var(--faction-chaos-soft);
 
-	--color-faction-xenos: var(--faction-xenos);
-	--color-faction-xenos-soft: var(--faction-xenos-soft);
+  --color-faction-xenos: var(--faction-xenos);
+  --color-faction-xenos-soft: var(--faction-xenos-soft);
 
-	--font-anton-sc: var(--font-anton-sc);
+  --font-anton-sc: var(--font-anton-sc);
 }
 
 .text-faction-loyalist {
-	color: var(--faction-loyalist);
+  color: var(--faction-loyalist);
 }
 .text-faction-chaos {
-	color: var(--faction-chaos);
+  color: var(--faction-chaos);
 }
 .text-faction-xenos {
-	color: var(--faction-xenos);
+  color: var(--faction-xenos);
 }
 
 .bg-faction-loyalist {
-	background-color: var(--faction-loyalist);
+  background-color: var(--faction-loyalist);
 }
 .bg-faction-chaos {
-	background-color: var(--faction-chaos);
+  background-color: var(--faction-chaos);
 }
 .bg-faction-xenos {
-	background-color: var(--faction-xenos);
+  background-color: var(--faction-xenos);
 }
 
 .bg-faction-loyalist-soft {
-	background-color: var(--faction-loyalist-soft);
+  background-color: var(--faction-loyalist-soft);
 }
 .bg-faction-chaos-soft {
-	background-color: var(--faction-chaos-soft);
+  background-color: var(--faction-chaos-soft);
 }
 .bg-faction-xenos-soft {
-	background-color: var(--faction-xenos-soft);
+  background-color: var(--faction-xenos-soft);
 }
 
 .border-faction-loyalist {
-	border-color: var(--faction-loyalist);
+  border-color: var(--faction-loyalist);
 }
 .border-faction-chaos {
-	border-color: var(--faction-chaos);
+  border-color: var(--faction-chaos);
 }
 .border-faction-xenos {
-	border-color: var(--faction-xenos);
+  border-color: var(--faction-xenos);
 }
 
 .badge-loyalist {
-	background-color: var(--faction-loyalist-soft);
-	color: var(--faction-loyalist);
-	border: 1px solid
-		color-mix(in oklab, var(--faction-loyalist) 20%, transparent);
+  background-color: var(--faction-loyalist-soft);
+  color: var(--faction-loyalist);
+  border: 1px solid
+    color-mix(in oklab, var(--faction-loyalist) 20%, transparent);
 }
 
 .badge-chaos {
-	background-color: var(--faction-chaos-soft);
-	color: var(--faction-chaos);
-	border: 1px solid color-mix(in oklab, var(--faction-chaos) 20%, transparent);
+  background-color: var(--faction-chaos-soft);
+  color: var(--faction-chaos);
+  border: 1px solid color-mix(in oklab, var(--faction-chaos) 20%, transparent);
 }
 
 .badge-xenos {
-	background-color: var(--faction-xenos-soft);
-	color: var(--faction-xenos);
-	border: 1px solid color-mix(in oklab, var(--faction-xenos) 20%, transparent);
+  background-color: var(--faction-xenos-soft);
+  color: var(--faction-xenos);
+  border: 1px solid color-mix(in oklab, var(--faction-xenos) 20%, transparent);
 }
 
 .btn-faction-loyalist {
-	background: transparent;
-	color: var(--faction-loyalist);
-	border: 1px solid var(--faction-loyalist);
+  background: transparent;
+  color: var(--faction-loyalist);
+  border: 1px solid var(--faction-loyalist);
 }
 
 .btn-faction-loyalist:hover {
-	background: color-mix(in oklab, var(--faction-loyalist) 10%, transparent);
+  background: color-mix(in oklab, var(--faction-loyalist) 10%, transparent);
 }
 
 .btn-faction-chaos {
-	background: transparent;
-	color: var(--faction-chaos);
-	border: 1px solid var(--faction-chaos);
+  background: transparent;
+  color: var(--faction-chaos);
+  border: 1px solid var(--faction-chaos);
 }
 
 .btn-faction-chaos:hover {
-	background: color-mix(in oklab, var(--faction-chaos) 10%, transparent);
+  background: color-mix(in oklab, var(--faction-chaos) 10%, transparent);
 }
 
 .btn-faction-xenos {
-	background: transparent;
-	color: var(--faction-xenos);
-	border: 1px solid var(--faction-xenos);
+  background: transparent;
+  color: var(--faction-xenos);
+  border: 1px solid var(--faction-xenos);
 }
 
 .btn-faction-xenos:hover {
-	background: color-mix(in oklab, var(--faction-xenos) 10%, transparent);
+  background: color-mix(in oklab, var(--faction-xenos) 10%, transparent);
 }
 
 .free-paint-section > path:first-child {
-	transition:
-		filter 500ms ease-in-out,
-		opacity 140ms ease;
+  transition:
+    filter 500ms ease-in-out,
+    opacity 140ms ease;
 }
 
 .free-paint-section:hover > path:first-child {
-	filter: brightness(1.5);
+  filter: brightness(1.5);
 }
 
 @layer components {
-	.info-content {
-		@apply text-base-content leading-relaxed;
-	}
+  .info-content {
+    @apply text-base-content leading-relaxed;
+  }
 
-	.info-content h1 {
-		@apply mb-6 text-3xl font-bold;
-	}
+  .info-content h1 {
+    @apply mb-6 text-3xl font-bold;
+  }
 
-	.info-content h2 {
-		@apply mt-8 mb-3 text-xl font-semibold;
-	}
+  .info-content h2 {
+    @apply mt-8 mb-3 text-xl font-semibold;
+  }
 
-	.info-content h3 {
-		@apply mt-6 mb-2 text-lg font-semibold;
-	}
+  .info-content h3 {
+    @apply mt-6 mb-2 text-lg font-semibold;
+  }
 
-	.info-content p {
-		@apply mb-4;
-	}
+  .info-content p {
+    @apply mb-4;
+  }
 
-	.info-content ul {
-		@apply mb-4 list-disc space-y-2 pl-6;
-	}
+  .info-content ul {
+    @apply mb-4 list-disc space-y-2 pl-6;
+  }
 
-	.info-content ol {
-		@apply mb-4 list-decimal space-y-2 pl-6;
-	}
+  .info-content ol {
+    @apply mb-4 list-decimal space-y-2 pl-6;
+  }
 
-	.info-content strong {
-		@apply font-semibold;
-	}
+  .info-content strong {
+    @apply font-semibold;
+  }
 
-	.info-content code {
-		@apply rounded bg-base-200 px-1.5 py-0.5 font-mono;
-		font-size: 0.875em;
-		overflow-wrap: anywhere;
-	}
+  .info-content code {
+    @apply rounded bg-base-200 px-1.5 py-0.5 font-mono;
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
 
-	.info-content hr {
-		@apply my-6 border-base-300;
-	}
+  .info-content hr {
+    @apply my-6 border-base-300;
+  }
 
-	.info-content > :first-child {
-		@apply mt-0;
-	}
+  .info-content > :first-child {
+    @apply mt-0;
+  }
 
-	.info-content > :last-child {
-		@apply mb-0;
-	}
+  .info-content > :last-child {
+    @apply mb-0;
+  }
 }
 
 /* Generator and customizer workspaces */
 [data-site-shell]:has(:is([data-generator-view], [data-customizer-view])) {
-	min-height: 100dvh;
-	flex: none;
+  min-height: 100svh;
+  flex: none;
 }
 
 /* Mobile generator */
 @media (width < 48rem) {
-	[data-site-shell]:has([data-generator-view]) {
-		height: 100dvh;
-	}
+  [data-site-shell]:has([data-generator-view]) {
+    height: 100svh;
+  }
 
-	[data-site-main]:has([data-generator-view]) {
-		min-height: 0;
-		padding-block: 0.75rem;
-	}
+  [data-site-main]:has([data-generator-view]) {
+    min-height: 0;
+    padding-block: 0.75rem;
+  }
 
-	[data-site-main]:has([data-customizer-view]) {
-		padding-block: 0.75rem;
-	}
+  [data-site-main]:has([data-customizer-view]) {
+    padding-block: 0.75rem;
+  }
 }
 
 /* Desktop generator and customizer */
 @media (width >= 48rem) {
-	[data-site-main]:has(:is([data-generator-view], [data-customizer-view])) {
-		flex: 1 1 0px;
-		padding-block: clamp(0.75rem, 3dvh, 2.5rem);
-	}
+  [data-site-main]:has(:is([data-generator-view], [data-customizer-view])) {
+    flex: 1 1 0px;
+    padding-block: clamp(0.75rem, 3svh, 2.5rem);
+  }
 }
