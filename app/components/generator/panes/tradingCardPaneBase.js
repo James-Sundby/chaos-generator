@@ -8,6 +8,7 @@ export default function TradingCardPaneBase({
 	band,
 	displayName,
 	modelConfig,
+	swatchIndices,
 }) {
 	const { modelKey, modelOptions } = useGeneratorModel();
 	const { colors = [], slug, pattern } = band ?? {};
@@ -23,12 +24,6 @@ export default function TradingCardPaneBase({
 		band,
 	});
 
-	const swatchIndices = modelConfig.getSwatchIndices({
-		colors,
-		pattern,
-		band,
-	});
-
 	return (
 		<div className="flex w-full max-w-105 flex-1 flex-col md:flex-auto">
 			<h1 className="mb-3 shrink-0 text-center text-2xl font-black uppercase leading-none tracking-tight md:hidden">
@@ -36,9 +31,7 @@ export default function TradingCardPaneBase({
 			</h1>
 
 			{modelOptions.length > 1 && (
-				<GeneratorModelSwitcher
-					className="join mb-3 flex w-full shrink-0 md:hidden"
-				/>
+				<GeneratorModelSwitcher className="join mb-3 flex w-full shrink-0 md:hidden" />
 			)}
 
 			<div className="relative flex flex-1 flex-col md:flex-auto">

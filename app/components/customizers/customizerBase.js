@@ -12,12 +12,8 @@ function ControlRow({ id, label, children, hint }) {
 	const hintId = hint ? `${id}-hint` : undefined;
 
 	return (
-		<div className="flex w-full flex-col gap-2">
-			<label
-				id={labelId}
-				htmlFor={id}
-				className="text-[10px] font-bold uppercase tracking-[0.2em] text-base-content/75"
-			>
+		<div className="flex w-full flex-col gap-1.5">
+			<label id={labelId} htmlFor={id} className="text-sm font-semibold">
 				{label}
 			</label>
 
@@ -27,11 +23,11 @@ function ControlRow({ id, label, children, hint }) {
 					: children}
 			</div>
 
-			{hint ? (
+			{hint && (
 				<span id={hintId} className="text-xs text-base-content/75">
 					{hint}
 				</span>
-			) : null}
+			)}
 		</div>
 	);
 }
@@ -50,15 +46,21 @@ function SelectControl({ id, options, value, onChange, ariaLabel }) {
 			{isGrouped
 				? Object.entries(options).map(([group, items]) => (
 						<optgroup key={group} label={group}>
-							{items.map((opt, i) => (
-								<option key={i} value={opt.value || opt.hex || opt.code}>
+							{items.map((opt) => (
+								<option
+									key={opt.value || opt.hex || opt.code}
+									value={opt.value || opt.hex || opt.code}
+								>
 									{opt.name}
 								</option>
 							))}
 						</optgroup>
 					))
-				: options.map((opt, i) => (
-						<option key={i} value={opt.value || opt.hex || opt.code}>
+				: options.map((opt) => (
+						<option
+							key={opt.value || opt.hex || opt.code}
+							value={opt.value || opt.hex || opt.code}
+						>
 							{opt.name}
 						</option>
 					))}
@@ -73,6 +75,27 @@ function formatPatternLabel(pattern) {
 		.replace(/([a-z])([A-Z])/g, "$1 $2")
 		.replace(/[-_]/g, " ")
 		.replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function ActionBtn({ title, action }) {
+	return (
+		<button
+			type="button"
+			className="btn btn-primary join-item btn-square rounded-none"
+			title={title}
+			aria-label={title}
+			onClick={action}
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 640 512"
+				className="size-5 fill-current"
+				aria-hidden="true"
+			>
+				<path d="M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1-48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64l-114.3 0c11.6 36 3.1 77-25.4 105.5L320 413.8l0 34.2zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
+			</svg>
+		</button>
+	);
 }
 
 export default function CustomizerBase({
@@ -96,10 +119,13 @@ export default function CustomizerBase({
 	const [modelKey, setModelKey] = useState(modelKeys[0]);
 
 	const modelOptions = Object.entries(modelConfig.models ?? {});
+	const hasMultipleModels = modelOptions.length > 1;
+
 	const patternKey = String(band.pattern ?? "").toLowerCase();
 
 	const updateBand = (updated) => {
 		const next = { ...band, ...updated };
+
 		const newSlug = generateSlug(
 			generatorKey,
 			next.name,
@@ -116,85 +142,85 @@ export default function CustomizerBase({
 	};
 
 	const handleNameChange = (val) => updateBand({ name: val });
+
 	const handlePatternChange = (val) => updateBand({ pattern: val });
 
 	const handleColorChange = (index, hex) => {
 		const color = colourList.find((c) => c.hex === hex);
+
 		if (!color) return;
 
 		const newColors = [...band.colors];
 		newColors[index] = color;
+
 		updateBand({ colors: newColors });
 	};
 
 	const generateNewColor = (index) => {
 		const pool = randomPoolForIndex(index);
 		const currentHex = band.colors[index]?.hex;
+
 		const filtered = pool.filter((c) => c.hex !== currentHex);
+
 		const randomColor = filtered[Math.floor(Math.random() * filtered.length)];
 
 		if (!randomColor) return;
 
 		const newColors = [...band.colors];
 		newColors[index] = randomColor;
+
 		updateBand({ colors: newColors });
 	};
 
 	const generateNewPattern = () => {
 		const pool = patterns.filter((p) => p !== band.pattern);
+
 		const next = pool[Math.floor(Math.random() * pool.length)];
+
 		if (!next) return;
+
 		updateBand({ pattern: next });
 	};
 
-	const backHref = `${basePath}/${band.slug}`;
+	const schemeHref = `${basePath}/${band.slug}`;
+
 	const showSecondary = hideSecondaryWhenBasic ? patternKey !== "basic" : true;
 
 	const resolvedModel =
 		modelConfig.models[modelKey] ?? Object.values(modelConfig.models)[0];
 
 	const Model = resolvedModel.component;
+
 	const modelProps = resolvedModel.getModelProps({
 		colors: band.colors,
 		pattern: band.pattern,
 		band,
 	});
+
 	const swatchIndices = modelConfig.getSwatchIndices({
 		colors: band.colors,
 		pattern: band.pattern,
 		band,
 	});
 
-	const ActionBtn = ({ title, action }) => (
-		<button
-			type="button"
-			className="btn btn-primary join-item btn-square rounded-none"
-			title={title}
-			aria-label={title}
-			onClick={action}
-		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 640 512"
-				className="size-5 fill-current"
-				aria-hidden="true"
-			>
-				<path d="M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1-48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64l-114.3 0c11.6 36 3.1 77-25.4 105.5L320 413.8l0 34.2zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
-			</svg>
-		</button>
-	);
-
 	return (
-		<section className="mx-auto my-auto flex w-full max-w-7xl flex-col items-center justify-center gap-6 md:flex-row md:items-stretch lg:gap-16">
-			<div className="relative w-full max-w-105 shrink-0">
-				{modelOptions.length > 1 && (
-					<div className="join mb-3 flex w-full md:hidden">
+		<section
+			data-customizer-view
+			className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 md:my-auto md:grid md:min-h-min md:max-h-170 md:flex-[1_1_0px] md:grid-cols-[repeat(2,minmax(0,420px))] md:items-stretch md:justify-center md:gap-6 lg:gap-16"
+		>
+			<div className="flex w-full max-w-105 flex-col md:min-w-0">
+				<h1 className="mb-3 shrink-0 text-center text-2xl font-black uppercase leading-none tracking-tight md:hidden">
+					Customize {noun}
+				</h1>
+
+				{hasMultipleModels && (
+					<div className="join mb-3 flex w-full shrink-0 md:hidden">
 						{modelOptions.map(([key, model]) => (
 							<input
 								key={key}
 								type="radio"
 								name={`${generatorKey}-model-mobile`}
-								className="join-item btn flex-1 rounded-none border-base-300 text-xs font-bold uppercase tracking-[0.18em]"
+								className="join-item btn flex-1 rounded-none border-base-300 text-xs font-semibold uppercase"
 								aria-label={model.label}
 								checked={modelKey === key}
 								onChange={() => setModelKey(key)}
@@ -202,32 +228,35 @@ export default function CustomizerBase({
 						))}
 					</div>
 				)}
-
-				<TradingCardBase
-					Model={Model}
-					modelProps={modelProps}
-					swatchIndices={swatchIndices}
-					colors={band.colors}
-					slug={band.slug}
-				/>
+				<div className="grid min-h-[clamp(22rem,55dvh,30rem)] flex-1 md:min-h-min">
+					<TradingCardBase
+						Model={Model}
+						modelProps={modelProps}
+						swatchIndices={swatchIndices}
+						colors={band.colors}
+						slug={band.slug}
+					/>
+				</div>
 			</div>
 
-			<div className="flex w-full max-w-105 flex-col gap-4 md:flex-1">
-				<div className="flex flex-col gap-2">
-					<h1 className="text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl">
-						Customizer
+			<div className="flex w-full max-w-105 flex-col gap-4 md:min-w-0 md:justify-between md:gap-[clamp(0.5rem,1.5dvh,1rem)]">
+				<div className="hidden md:block">
+					<h1 className="text-3xl font-black uppercase leading-none tracking-tight lg:text-4xl">
+						Customize {noun}
 					</h1>
 				</div>
 
-				{modelOptions.length > 1 && (
+				{hasMultipleModels && (
 					<div className="hidden md:block">
+						<h2 className="mb-2 text-sm font-semibold">Model</h2>
+
 						<div className="join flex w-full">
 							{modelOptions.map(([key, model]) => (
 								<input
 									key={key}
 									type="radio"
 									name={`${generatorKey}-model-desktop`}
-									className="join-item btn flex-1 rounded-none border-base-300 text-xs font-bold uppercase tracking-[0.18em]"
+									className="join-item btn flex-1 rounded-none border-base-300 text-xs font-semibold uppercase"
 									aria-label={model.label}
 									checked={modelKey === key}
 									onChange={() => setModelKey(key)}
@@ -237,12 +266,17 @@ export default function CustomizerBase({
 					</div>
 				)}
 
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col gap-3 md:gap-[clamp(0.5rem,1.2dvh,0.75rem)]">
 					<div>
-						<label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-base-content/75">
-							{noun} Name
+						<label
+							htmlFor={`${generatorKey}-name`}
+							className="mb-1.5 block text-sm font-semibold capitalize"
+						>
+							{noun} name
 						</label>
+
 						<input
+							id={`${generatorKey}-name`}
 							type="text"
 							value={band.name}
 							onChange={(e) => handleNameChange(e.target.value)}
@@ -263,6 +297,7 @@ export default function CustomizerBase({
 									describedById={hintId}
 									ariaLabel="Primary colour"
 								/>
+
 								<ActionBtn
 									title="Random primary colour"
 									action={() => generateNewColor(0)}
@@ -284,6 +319,7 @@ export default function CustomizerBase({
 										describedById={hintId}
 										ariaLabel="Secondary colour"
 									/>
+
 									<ActionBtn
 										title="Random secondary colour"
 										action={() => generateNewColor(1)}
@@ -305,6 +341,7 @@ export default function CustomizerBase({
 									describedById={hintId}
 									ariaLabel={thirdColourLabel}
 								/>
+
 								<ActionBtn
 									title={`Random ${thirdColourLabel.toLowerCase()}`}
 									action={() => generateNewColor(2)}
@@ -326,6 +363,7 @@ export default function CustomizerBase({
 										describedById={hintId}
 										ariaLabel={fourthColourLabel}
 									/>
+
 									<ActionBtn
 										title={`Random ${fourthColourLabel.toLowerCase()}`}
 										action={() => generateNewColor(3)}
@@ -336,29 +374,30 @@ export default function CustomizerBase({
 					)}
 
 					<ControlRow id="pattern" label="Pattern">
-						<>
-							<SelectControl
-								id="pattern"
-								options={patterns.map((p) => ({
-									name: formatPatternLabel(p),
-									value: p,
-								}))}
-								value={band.pattern}
-								onChange={handlePatternChange}
-								ariaLabel="Pattern"
-							/>
-							<ActionBtn title="Random pattern" action={generateNewPattern} />
-						</>
+						<SelectControl
+							id="pattern"
+							options={patterns.map((p) => ({
+								name: formatPatternLabel(p),
+								value: p,
+							}))}
+							value={band.pattern}
+							onChange={handlePatternChange}
+							ariaLabel="Pattern"
+						/>
+
+						<ActionBtn title="Random pattern" action={generateNewPattern} />
 					</ControlRow>
 				</div>
 
-				<button
-					className="btn btn-primary rounded-none"
-					onClick={() => router.push(backHref)}
-					type="button"
-				>
-					Back to Archive Entry
-				</button>
+				<div className="shrink-0 border-t border-base-300 pt-3 md:pt-[clamp(0.5rem,1.5dvh,1rem)]">
+					<button
+						type="button"
+						className="btn btn-primary w-full rounded-none capitalize"
+						onClick={() => router.push(schemeHref)}
+					>
+						Back to {noun}
+					</button>
+				</div>
 			</div>
 		</section>
 	);

@@ -70,8 +70,6 @@ export default function FreePaint() {
 	const [selectedSections, setSelectedSections] = useState([]);
 	const [selectedColor, setSelectedColor] = useState("");
 
-	const selectedPaint = colourList.find((c) => c.hex === selectedColor) ?? null;
-
 	const usedPaints = useMemo(() => {
 		const paintsByHex = new Map();
 
@@ -148,7 +146,7 @@ export default function FreePaint() {
 					</div>
 
 					<div className="flex flex-col gap-4 bg-base-200/80 p-5">
-						<div className="flex h-8 gap-1" aria-label="Current paint palette">
+						<div className="flex h-8 gap-1">
 							{usedPaints.length > 0 ? (
 								usedPaints
 									.slice(0, 8)

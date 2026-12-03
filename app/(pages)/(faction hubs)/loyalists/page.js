@@ -43,7 +43,7 @@ const loyalistCards = [
 		label: "Astartes",
 		title: "SPACE\nMARINES",
 		mobileTitle: "SPACE MARINES",
-		body: "Generate schemes worthy of the Adeptus Astartes, from ancient brotherhoods to newly founded scions of the Imperium.",
+		// body: "Generate schemes worthy of the Adeptus Astartes, from ancient brotherhoods to newly founded scions of the Imperium.",
 		tags: ["Space Marines"],
 		href: "/chapter",
 		createAction: createChapterAndGo,
@@ -52,6 +52,7 @@ const loyalistCards = [
 		accentBarClass: chapterMeta.faction.accentBarClass,
 		badgeClass: chapterMeta.faction.badgeClass,
 		buttonClass: chapterMeta.buttonTheme,
+		borderClass: "border-faction-loyalist",
 		ghostModel: "chapter",
 		ghostModelProps: {
 			primary: testPaint,
@@ -66,7 +67,7 @@ const loyalistCards = [
 		label: "Sororitas",
 		title: "SISTERS\nOF\nBATTLE",
 		mobileTitle: "SISTERS OF BATTLE",
-		body: "Generate sacred armour schemes for the Adepta Sororitas, with disciplined heraldry, ceremonial contrast, and colours fit for the Emperor's most zealous daughters.",
+		// body: "Generate sacred armour schemes for the Adepta Sororitas, with disciplined heraldry, ceremonial contrast, and colours fit for the Emperor's most zealous daughters.",
 		tags: ["Adepta Sororitas"],
 		href: "/sisters",
 		createAction: createSistersAndGo,
@@ -75,6 +76,7 @@ const loyalistCards = [
 		accentBarClass: sistersMeta.faction.accentBarClass,
 		badgeClass: sistersMeta.faction.badgeClass,
 		buttonClass: sistersMeta.buttonTheme,
+		borderClass: "border-faction-loyalist",
 		ghostModel: "sisters",
 		ghostModelProps: {
 			primary: testPaint,
@@ -91,7 +93,7 @@ export default function LoyalistsPage() {
 	return (
 		<FactionHub
 			eyebrow="Loyalist Archive"
-			title="Loyalist Forge"
+			title="Loyalists"
 			intro="Generate schemes for the Imperium's loyal defenders, from the Adeptus Astartes to other faithful servants of the Throne."
 			cards={loyalistCards}
 			cogitator={{

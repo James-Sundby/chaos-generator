@@ -4,23 +4,19 @@ import CogitatorBox from "./cogitatorBox";
 import GhostModelLoader from "./ghostModelLoader";
 import MetaBar from "./metaBar";
 
-export default function FactionHub({
-	eyebrow,
-	title,
-	intro,
-	cards,
-	cogitator,
-	meta,
-}) {
+export default function FactionHub({ title, intro, cards, cogitator, meta }) {
 	return (
 		<>
 			<section className="relative flex flex-col">
 				<section className="relative z-10 mb-8 flex flex-col md:mb-12">
 					<div className="max-w-4xl">
 						<div className="flex flex-col gap-3">
+							{meta ? <MetaBar {...meta} /> : null}
+
 							<h1 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-6xl lg:text-7xl">
 								{title}
 							</h1>
+
 							<p className="max-w-2xl text-sm leading-relaxed text-base-content/75 sm:text-lg">
 								{intro}
 							</p>
@@ -36,7 +32,7 @@ export default function FactionHub({
 						return (
 							<div
 								key={card.key}
-								className="card relative overflow-hidden border border-base-300 bg-base-100 shadow-sm"
+								className={`card relative overflow-hidden border ${card.borderClass} bg-base-100 shadow-sm`}
 							>
 								{canRenderGhost ? (
 									<GhostModelLoader
@@ -63,6 +59,7 @@ export default function FactionHub({
 									<div className="card-actions">
 										{isComingSoon ? (
 											<button
+												type="button"
 												className="btn btn-outline w-full rounded-none"
 												disabled
 												aria-disabled="true"
@@ -92,11 +89,11 @@ export default function FactionHub({
 				</section>
 			</section>
 
-			{/* {cogitator ? (
-                <section className="relative mt-auto">
-                    <CogitatorBox lines={cogitator.lines} />
-                </section>
-            ) : null} */}
+			{cogitator ? (
+				<section className="relative mt-auto">
+					<CogitatorBox lines={cogitator.lines} />
+				</section>
+			) : null}
 		</>
 	);
 }

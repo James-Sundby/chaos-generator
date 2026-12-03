@@ -47,6 +47,7 @@ const chaosCards = [
 		accentBarClass: chaosMeta.faction.accentBarClass,
 		badgeClass: chaosMeta.faction.badgeClass,
 		buttonClass: chaosMeta.buttonTheme,
+		borderClass: "border-faction-chaos",
 		ghostModel: "chaos",
 		ghostModelProps: {
 			primary: testPaint,
@@ -62,7 +63,7 @@ const chaosCards = [
 export default function ChaosHubPage() {
 	return (
 		<FactionHub
-			title="Chaos Hub"
+			title="Chaos"
 			intro="The forces of Chaos seek nothing but to follow the whims of their dark masters, bringing ruin and damnation to the galaxy. Here you can generate the profane paint schemes of corrupted Space Marines loyal to the Warp."
 			cards={chaosCards}
 			cogitator={{
@@ -74,6 +75,13 @@ export default function ChaosHubPage() {
 					"> Warband identities unstable: ᛉdesignation drift escalatingᛉ.",
 					"> Proceed with suspicion. Trust nothing. Trust n̷o̷t̷h̷i̷n̷g̷.",
 				],
+			}}
+			meta={{
+				archive: "Heretic Archive",
+				era: "M41",
+				location: "Eye of Terror // Classified",
+				status: "Status: Compromised",
+				statusClassName: "text-faction-chaos",
 			}}
 		/>
 	);

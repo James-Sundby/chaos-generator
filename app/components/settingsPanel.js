@@ -85,13 +85,7 @@ export default function SettingsPanel({ compact = false, onChangeComplete }) {
 											: "border-base-content/30 bg-base-100",
 									].join(" ")}
 									aria-hidden="true"
-								>
-									{selected ? (
-										<svg viewBox="0 0 512 512" className="size-3 fill-current">
-											<path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416z" />
-										</svg>
-									) : null}
-								</div>
+								></div>
 							</div>
 						</label>
 					);

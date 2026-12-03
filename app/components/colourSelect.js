@@ -54,10 +54,8 @@ export default function ColorListbox({
 	const getVal = (o) => o?.value || o?.hex || o?.code;
 	const getHex = (o) => o?.hex || "";
 
-	const selectedOption = useMemo(
-		() => flatOptions.find((o) => getVal(o) === value) || null,
-		[flatOptions, value],
-	);
+	const selectedOption =
+		flatOptions.find((option) => getVal(option) === value) || null;
 
 	return (
 		<div className="relative w-full">

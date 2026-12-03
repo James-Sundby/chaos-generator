@@ -16,12 +16,6 @@ export default function SettingsButton() {
 		requestAnimationFrame(() => dialogRef.current?.showModal());
 	};
 
-	const closeModal = () => dialogRef.current?.close();
-
-	const handleBackdropClick = (e) => {
-		if (e.target === e.currentTarget) closeModal();
-	};
-
 	return (
 		<>
 			<button
@@ -44,7 +38,6 @@ export default function SettingsButton() {
 			<dialog
 				ref={dialogRef}
 				className="modal [&:not([open])]:hidden"
-				onClick={handleBackdropClick}
 				aria-labelledby="settings-title"
 			>
 				<div className="modal-box w-full max-w-3xl rounded-none border border-base-300 bg-base-100 p-0 shadow-xl">
@@ -90,6 +83,11 @@ export default function SettingsButton() {
 						</div>
 					</div>
 				</div>
+				<form method="dialog" className="modal-backdrop">
+					<button type="submit" aria-label="Close settings">
+						Close
+					</button>
+				</form>
 			</dialog>
 		</>
 	);

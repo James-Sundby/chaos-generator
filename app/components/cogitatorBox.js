@@ -4,7 +4,7 @@ export default function CogitatorBox({ lines = [] }) {
 			<div className="card-body flex flex-col gap-4 p-6 sm:p-8">
 				<div className="flex items-start justify-between gap-4">
 					<div className="flex flex-col gap-1">
-						<h2 className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+						<h2 className="text-xs font-bold uppercase text-primary">
 							Live Feed: Cogitator Aleph-9-Beta
 						</h2>
 					</div>

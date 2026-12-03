@@ -64,6 +64,7 @@ export default function Header() {
 	const mobileNavRef = useRef(null);
 	const mobileButtonRef = useRef(null);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Close the mobile menu when the route changes.
 	useEffect(() => {
 		setMobileOpen(false);
 	}, [pathname]);

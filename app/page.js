@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SchemeSearch from "@/app/components/schemeSearch";
-import CogitatorBox from "./components/cogitatorBox";
 import GhostModelLoader from "./components/ghostModelLoader";
+import MetaBar from "./components/metaBar";
 import RecentSchemeArchive from "./components/recentSchemeArchiveLoader";
 
 const testPaint = { name: "Test", hex: "#ffffff", type: "Base" };
@@ -72,6 +72,7 @@ export default function Home() {
 		<div className="flex flex-col gap-8 md:gap-12">
 			<section className="max-w-3xl">
 				<div className="flex flex-col gap-3">
+					<MetaBar />
 					<h1 className="font-anton-sc text-6xl md:text-9xl">
 						Chapter Generator
 					</h1>
@@ -95,7 +96,7 @@ export default function Home() {
 						/>
 						<div className="card-body relative flex flex-col justify-between gap-6 p-6 sm:p-8">
 							<div className="flex flex-col gap-4">
-								<h2 className="font-anton-sc text-3xl lg:text-5xl">
+								<h2 className="font-black uppercase text-3xl lg:text-5xl">
 									{card.title}
 								</h2>
 								<div className="flex flex-col gap-2">
@@ -130,7 +131,7 @@ export default function Home() {
 				<div className="card rounded-none border border-base-300 bg-base-100 shadow-sm">
 					<div className="card-body flex flex-col gap-4 p-6 sm:p-8">
 						<div className="flex flex-col gap-1">
-							<h2 className="text-lg font-anton-sc text-base-content">
+							<h2 className="text-lg font-black uppercase text-base-content">
 								Search Any Scheme
 							</h2>
 
@@ -156,7 +157,7 @@ export default function Home() {
 				<div className="card rounded-none border border-base-300 bg-base-100 shadow-sm">
 					<div className="card-body flex flex-col gap-4 p-6 sm:p-8">
 						<div className="flex flex-col gap-1">
-							<h2 className="text-lg font-anton-sc text-base-content">
+							<h2 className="text-lg font-black uppercase text-base-content">
 								Legacy Tools
 							</h2>
 
@@ -183,15 +184,6 @@ export default function Home() {
 						</Link>
 					</div>
 				</div>
-
-				{/* <CogitatorBox
-          lines={[
-            "> Archive link established.",
-            "> Heraldic variance within accepted threshold.",
-            "> Local palette records ready for designation.",
-            "> Awaiting further input.",
-          ]}
-        /> */}
 			</section>
 		</div>
 	);

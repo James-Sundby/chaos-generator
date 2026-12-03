@@ -23,7 +23,9 @@ export default function RecentSchemeArchive() {
 		<section className="card rounded-none border border-base-300 bg-base-100 shadow-sm">
 			<div className="card-body flex flex-col gap-4 p-6 sm:p-8">
 				<div className="flex flex-col gap-1">
-					<h2 className="font-anton-sc text-primary text-lg">Recent Schemes</h2>
+					<h2 className="font-black uppercase text-primary text-lg">
+						Recent Schemes
+					</h2>
 					<p className="text-sm text-base-content/75">
 						Your last five generated schemes are stored here for quick access.
 					</p>
@@ -55,6 +57,7 @@ export default function RecentSchemeArchive() {
 								<div className="flex shrink-0 items-center gap-1">
 									{scheme.colors?.map((hex, index) => (
 										<span
+											// biome-ignore lint/suspicious/noArrayIndexKey: Swatches represent ordered colour slots and may contain duplicate colours.
 											key={`${hex}-${index}`}
 											className="h-4 w-4 rounded-none border border-base-300"
 											style={{ backgroundColor: hex }}

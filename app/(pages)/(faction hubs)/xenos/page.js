@@ -39,7 +39,7 @@ const xenosCards = [
 		label: "Aeldari",
 		title: "AELDARI\nWARHOST",
 		mobileTitle: "AELDARI WARHOST",
-		body: "Generate sleek xenos schemes for the warhosts of an ancient, dying alien empire.",
+		// body: "Generate sleek xenos schemes for the warhosts of an ancient, dying alien empire.",
 		href: "/warhost",
 		createAction: createWarhostAndGo,
 		noun: eldarMeta.noun,
@@ -47,6 +47,7 @@ const xenosCards = [
 		accentBarClass: eldarMeta.faction.accentBarClass,
 		badgeClass: eldarMeta.faction.badgeClass,
 		buttonClass: eldarMeta.buttonTheme,
+		borderClass: "border-faction-xenos",
 		ghostModel: "eldar",
 		ghostModelProps: {
 			primary: testPaint,
@@ -61,10 +62,11 @@ const xenosCards = [
 		label: "T'au Empire",
 		title: "T'AU\nHUNTER\nCADRE",
 		mobileTitle: "T'AU HUNTER CADRE",
-		body: "Coming soon: sept colours, pristine armour, and disciplined schemes in service to the Greater Good.",
+		// body: "Coming soon: sept colours, pristine armour, and disciplined schemes in service to the Greater Good.",
 		accentBarClass: "bg-faction-xenos",
 		badgeClass: "badge-xenos",
 		buttonClass: "btn-primary",
+		borderClass: "border-faction-xenos",
 		ghostModel: "tau",
 		ghostModelProps: {
 			primary: testPaint,
@@ -80,7 +82,7 @@ export default function XenosPage() {
 	return (
 		<FactionHub
 			eyebrow="Xenos Archive"
-			title="Xenos Forge"
+			title="Xenos"
 			intro="Generate schemes for alien forces beyond the Imperium, from ancient warhosts to fast-striking hunter cadres."
 			cards={xenosCards}
 			cogitator={{
